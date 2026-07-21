@@ -1,0 +1,1326 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran PAI Interaktif - SD/MI & SMP/MTs</title>
+    
+    <!-- Google Fonts: Nunito & Quicksand -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome CDN untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ==========================================================================
+           1. RESET & VARIABLE STYLES (Gaya Dasar & Warna)
+           ========================================================================== */
+        :root {
+            --bg-light: #F0F4F8;
+            --text-main: #2C3E50;
+            --text-sub: #555555;
+            
+            /* Warna SD (Ceria & Terang) */
+            --sd-primary: #3498DB;
+            --sd-secondary: #F1C40F;
+            --sd-accent: #2ECC71;
+            
+            /* Warna SMP (Dewasa & Toska) */
+            --smp-primary: #1ABC9C;
+            --smp-secondary: #E67E22;
+            --smp-accent: #9B59B6;
+            
+            --white: #FFFFFF;
+            --radius-card: 20px;
+            --shadow-soft: 0 10px 25px rgba(0,0,0,0.05);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 18px;
+            color: var(--text-main);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ==========================================================================
+           2. HEADER & NAVIGASI
+           ========================================================================== */
+        .navbar {
+            background: var(--white);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar .logo {
+            font-family: 'Nunito', sans-serif;
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--sd-primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .nav-links li a {
+            font-weight: 700;
+            font-size: 16px;
+            padding: 8px 16px;
+            border-radius: 12px;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .nav-links li a:hover, .nav-links li a.active {
+            background-color: #EBF5FB;
+            color: var(--sd-primary);
+        }
+
+        /* ==========================================================================
+           3. CONTAINER & HALAMAN (SPA LAYOUT)
+           ========================================================================== */
+        .page-section {
+            display: none; /* Sembunyikan semua halaman secara default */
+            padding: 40px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .page-section.active {
+            display: block; /* Tampilkan halaman aktif */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ==========================================================================
+           4. HALAMAN BERANDA (HERO & CHOOSER)
+           ========================================================================== */
+        .hero {
+            background: linear-gradient(135deg, #ffffff 0%, #eaf2f8 100%);
+            border-radius: var(--radius-card);
+            padding: 50px 30px;
+            text-align: center;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            color: #2C3E50;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-sub);
+            max-width: 700px;
+            margin: 0 auto 30px auto;
+        }
+
+        .level-chooser {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .btn-level {
+            padding: 30px 20px;
+            border-radius: var(--radius-card);
+            text-align: center;
+            color: var(--white);
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn-level:hover {
+            transform: translateY(-8px) scale(1.02);
+        }
+
+        .btn-sd {
+            background: linear-gradient(135deg, var(--sd-primary), #2980B9);
+        }
+
+        .btn-smp {
+            background: linear-gradient(135deg, var(--smp-primary), #16A085);
+        }
+
+        .btn-level i {
+            font-size: 3rem;
+        }
+
+        .btn-level h2 {
+            font-size: 1.8rem;
+        }
+
+        /* ==========================================================================
+           5. GRID TOPIK & CARD
+           ========================================================================== */
+        .section-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            color: var(--text-main);
+        }
+
+        .topic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .card-topic {
+            background: var(--white);
+            border-radius: var(--radius-card);
+            padding: 25px;
+            box-shadow: var(--shadow-soft);
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+            border: 2px solid transparent;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-topic:hover {
+            transform: translateY(-5px);
+            border-color: var(--sd-primary);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .card-topic h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .card-topic p {
+            font-size: 0.95rem;
+            color: var(--text-sub);
+            margin-bottom: 20px;
+        }
+
+        .btn-read {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .card-topic:hover .btn-read {
+            background-color: var(--sd-primary);
+            color: var(--white);
+        }
+
+        /* ==========================================================================
+           6. HALAMAN DETAIL MATERI
+           ========================================================================== */
+        .content-container {
+            background: var(--white);
+            border-radius: var(--radius-card);
+            padding: 40px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: var(--bg-light);
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-bottom: 25px;
+            transition: var(--transition);
+        }
+
+        .btn-back:hover {
+            background: #E2E8F0;
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* Ratio 16:9 */
+            height: 0;
+            overflow: hidden;
+            border-radius: 15px;
+            margin: 25px 0;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .fun-fact-box {
+            background: #FEF9E7;
+            border-left: 6px solid var(--sd-secondary);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 25px 0;
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+
+        .fun-fact-box i {
+            font-size: 1.8rem;
+            color: #D4AC0D;
+        }
+
+        /* ==========================================================================
+           7. INFOGRAFIS CSS MURNI
+           ========================================================================== */
+        .infographic-container {
+            background: #F8FAFC;
+            border: 2px dashed #CBD5E1;
+            border-radius: 15px;
+            padding: 30px 20px;
+            margin: 35px 0;
+            text-align: center;
+        }
+
+        .infographic-title {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            color: var(--text-main);
+        }
+
+        /* Infografis 1: Pohon Rukun Iman (Flexbox) */
+        .tree-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .tree-node {
+            background: var(--white);
+            border: 3px solid var(--sd-primary);
+            border-radius: 50px;
+            padding: 12px 25px;
+            font-weight: 700;
+            color: var(--sd-primary);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Infografis 2: Pilar Rukun Islam (Grid) */
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 15px;
+            align-items: end;
+        }
+
+        .pillar-item {
+            background: linear-gradient(to top, var(--smp-primary), #48C9B0);
+            color: white;
+            padding: 20px 10px;
+            border-radius: 12px 12px 0 0;
+            font-weight: 700;
+            font-size: 0.95rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .pillar-item i {
+            font-size: 1.8rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        /* Infografis 3: Steps Wudhu (Sequential) */
+        .steps-flex {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .step-box {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 15px;
+            width: 140px;
+            box-shadow: var(--shadow-soft);
+            position: relative;
+        }
+
+        .step-number {
+            background: var(--sd-primary);
+            color: var(--white);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            margin: 0 auto 10px auto;
+        }
+
+        /* Infografis 4: Perbandingan Table (CSS) */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .comparison-table th, .comparison-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #E2E8F0;
+        }
+
+        .comparison-table th {
+            background: var(--smp-primary);
+            color: var(--white);
+        }
+
+        /* ==========================================================================
+           8. SECTION KUIS INTERAKTIF
+           ========================================================================== */
+        .quiz-section {
+            margin-top: 50px;
+            background: #F1F5F9;
+            padding: 30px;
+            border-radius: var(--radius-card);
+        }
+
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .quiz-item {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+
+        .quiz-question {
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-btn {
+            background: var(--bg-light);
+            border: 2px solid transparent;
+            padding: 12px 18px;
+            border-radius: 10px;
+            text-align: left;
+            font-family: inherit;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .option-btn:hover {
+            background: #E2E8F0;
+        }
+
+        .option-btn.selected {
+            border-color: var(--sd-primary);
+            background: #EBF5FB;
+        }
+
+        .option-btn.correct {
+            background: #D4EDDA !important;
+            border-color: #28A745 !important;
+            color: #155724;
+        }
+
+        .option-btn.wrong {
+            background: #F8D7DA !important;
+            border-color: #DC3545 !important;
+            color: #721C24;
+        }
+
+        .quiz-feedback {
+            margin-top: 10px;
+            font-weight: 700;
+            display: none;
+        }
+
+        .btn-submit-quiz {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, var(--sd-accent), #27AE60);
+            color: var(--white);
+            border: none;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: var(--transition);
+        }
+
+        .btn-submit-quiz:hover {
+            opacity: 0.9;
+            transform: scale(1.01);
+        }
+
+        /* ==========================================================================
+           9. MODAL EVALUASI & POPUP ARTIKEL
+           ========================================================================== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--white);
+            border-radius: var(--radius-card);
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            animation: popIn 0.3s ease;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+        }
+
+        .btn-close-modal {
+            margin-top: 20px;
+            padding: 10px 25px;
+            background: var(--sd-primary);
+            color: var(--white);
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* Article Modal Custom width */
+        .modal-article-content {
+            max-width: 700px;
+            text-align: left;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        /* ==========================================================================
+           10. FOOTER & MEDIA QUERIES
+           ========================================================================== */
+        footer {
+            background: var(--white);
+            text-align: center;
+            padding: 25px;
+            margin-top: 60px;
+            border-top: 1px solid #E2E8F0;
+            font-size: 0.95rem;
+            color: var(--text-sub);
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .content-container {
+                padding: 20px;
+            }
+            .steps-flex {
+                flex-direction: column;
+                align-items: center;
+            }
+            .step-box {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==========================================================================
+       NAVIGASI UTAMA
+       ========================================================================== -->
+    <nav class="navbar">
+        <div class="logo" onclick="navigateTo('home')">
+            <span>🕌</span> EduPAI Interaktif
+        </div>
+        <ul class="nav-links">
+            <li><a id="nav-home" class="active" onclick="navigateTo('home')">Beranda</a></li>
+            <li><a id="nav-sd" onclick="navigateTo('sd')">Tingkat SD</a></li>
+            <li><a id="nav-smp" onclick="navigateTo('smp')">Tingkat SMP</a></li>
+            <li><a id="nav-about" onclick="navigateTo('about')">Tentang Kami</a></li>
+        </ul>
+    </nav>
+
+    <!-- ==========================================================================
+       HALAMAN 1: BERANDA (HOME)
+       ========================================================================== -->
+    <section id="page-home" class="page-section active">
+        <div class="hero">
+            <h1>Selamat Datang di Taman Belajar PAI 🌟</h1>
+            <p>Media Pembelajaran Pendidikan Agama Islam yang seru, interaktif, dan mudah dipahami untuk siswa SD/MI dan SMP/MTs.</p>
+            
+            <div class="level-chooser">
+                <div class="btn-level btn-sd" onclick="navigateTo('sd')">
+                    <i class="fa-solid fa-child-reaching"></i>
+                    <h2>🎒 Tingkat SD / MI</h2>
+                    <p>Materi dasar, animasi seru, dan doa harian untuk adik-adik SD.</p>
+                </div>
+                <div class="btn-level btn-smp" onclick="navigateTo('smp')">
+                    <i class="fa-solid fa-user-graduate"></i>
+                    <h2>📚 Tingkat SMP / MTs</h2>
+                    <p>Pembahasan akhlak, sejarah, dan hukum Islam untuk remaja SMP.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       HALAMAN 2: DAFTAR TOPIK SD
+       ========================================================================== -->
+    <section id="page-sd" class="page-section">
+        <div class="section-header">
+            <h2>🎒 Materi Pembelajaran Tingkat SD / MI</h2>
+            <p>Pilih topik yang ingin kamu pelajari hari ini!</p>
+        </div>
+        <div class="topic-grid" id="sd-topic-grid">
+            <!-- Diisi secara dinamis via JavaScript -->
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       HALAMAN 3: DAFTAR TOPIK SMP
+       ========================================================================== -->
+    <section id="page-smp" class="page-section">
+        <div class="section-header">
+            <h2>📚 Materi Pembelajaran Tingkat SMP / MTs</h2>
+            <p>Eksplorasi pemahaman Islam yang lebih mendalam di sini.</p>
+        </div>
+        <div class="topic-grid" id="smp-topic-grid">
+            <!-- Diisi secara dinamis via JavaScript -->
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       HALAMAN 4: DETAIL MATERI & KUIS
+       ========================================================================== -->
+    <section id="page-detail" class="page-section">
+        <div class="content-container">
+            <div class="btn-back" onclick="goBack()"><i class="fa-solid fa-arrow-left"></i> Kembali</div>
+            
+            <h1 id="detail-title">Judul Materi</h1>
+            <p id="detail-intro" style="font-size: 1.1rem; color: var(--text-sub); margin-top: 10px;"></p>
+            
+            <!-- Video YouTube -->
+            <div class="video-wrapper">
+                <iframe id="detail-video" src="" allowfullscreen></iframe>
+            </div>
+
+            <!-- Penjelasan Teks -->
+            <div id="detail-text" style="margin: 25px 0;"></div>
+
+            <!-- Fun Fact Box -->
+            <div class="fun-fact-box">
+                <i class="fa-solid fa-lightbulb"></i>
+                <div>
+                    <strong>Tahukah Kamu?</strong>
+                    <p id="detail-funfact">Funfact akan muncul di sini.</p>
+                </div>
+            </div>
+
+            <!-- Container Infografis CSS -->
+            <div class="infographic-container">
+                <h3 class="infographic-title">📊 Infografis Visual Materi</h3>
+                <div id="detail-infographic"></div>
+            </div>
+
+            <!-- Kuis / Evaluasi Interaktif -->
+            <div class="quiz-section">
+                <div class="quiz-header">
+                    <h2>📝 Ayo Uji Pemahamanmu!</h2>
+                    <p>Jawab 10 pertanyaan di bawah ini (5 Pilihan Ganda & 5 Benar/Salah)</p>
+                </div>
+                <div id="quiz-container">
+                    <!-- Pertanyaan Kuis di-generate JS -->
+                </div>
+                <button class="btn-submit-quiz" onclick="calculateScore()">🏆 Lihat Nilai Saya</button>
+            </div>
+
+            <!-- Link Sumber -->
+            <div style="margin-top: 40px; text-align: center; border-top: 1px solid #E2E8F0; padding-top: 20px;">
+                <p>📖 Ingin belajar lebih dalam?</p>
+                <button class="btn-read" onclick="showArticleModal()" style="margin-top: 10px; background: var(--sd-primary); color: white;">Baca Artikel Referensi Lengkap</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       HALAMAN 5: TENTANG KAMI
+       ========================================================================== -->
+    <section id="page-about" class="page-section">
+        <div class="content-container" style="text-align: center;">
+            <h2>🕌 Tentang Media Pembelajaran Ini</h2>
+            <p style="margin-top: 15px;">Website ini dikembangkan sebagai Tugas Ujian Akhir Semester (UAS) Mata Kuliah Pendidikan Berbasis IT oleh Mahasiswa Semester 4 Program Studi Pendidikan Agama Islam (PAI).</p>
+            <br>
+            <div style="background: var(--bg-light); padding: 20px; border-radius: 12px; display: inline-block; text-align: left;">
+                <p><strong>🎯 Tujuan Pengembangan:</strong> Menyediakan media pembelajaran digital yang ramah anak, interaktif, dan sesuai kurikulum PAI SD & SMP.</p>
+                <p><strong>🛠️ Teknologi:</strong> HTML5, CSS3 Pure Layouts, Vanilla JavaScript (SPA Architecture).</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       MODAL POPUP (NILAI & ARTIKEL)
+       ========================================================================== -->
+    <!-- Modal Nilai Kuis -->
+    <div id="modal-score" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-icon" id="score-icon">🏆</div>
+            <h2 id="score-title">Hasil Kuis Kamu</h2>
+            <p id="score-text" style="font-size: 1.5rem; font-weight: 800; margin: 15px 0; color: var(--sd-primary);"></p>
+            <p id="score-message"></p>
+            <button class="btn-close-modal" onclick="closeScoreModal()">Tutup & Coba Lagi</button>
+        </div>
+    </div>
+
+    <!-- Modal Artikel Sumber -->
+    <div id="modal-article" class="modal-overlay">
+        <div class="modal-content modal-article-content">
+            <h2 id="article-title">Artikel Lengkap</h2>
+            <hr style="margin: 15px 0;">
+            <div id="article-body"></div>
+            <button class="btn-close-modal" onclick="closeArticleModal()">Tutup Artikel</button>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+       FOOTER
+       ========================================================================== -->
+    <footer>
+        <p>&copy; 2026 Media Pembelajaran PAI Interaktif | Tugas UAS Pendidikan Berbasis IT</p>
+    </footer>
+
+    <!-- ==========================================================================
+       JAVASCRIPT LOGIC (DATA & INTERAKSI)
+       ========================================================================== -->
+    <script>
+        /* ==========================================
+           1. DATABASE MATERI & KUIS (DATABASE DUMMY)
+           ========================================== */
+        const topicsData = {
+            sd: [
+                {
+                    id: "sd-1",
+                    title: "Belajar Rukun Iman",
+                    icon: "⭐",
+                    desc: "Mengenal 6 pilar keimanan bagi umat Islam.",
+                    video: "https://www.youtube.com/embed/8I_2qC_sJ-g", // Placeholder YouTube
+                    intro: "Rukun Iman adalah pondasi utama keyakinan seorang muslim. Sama seperti rumah, keyakinan kita butuh tiang yang kokoh!",
+                    text: `<p>Ada 6 hal yang WAJIB kita yakini dalam hati dan diamalkan dalam kehidupan sehari-hari:</p>
+                           <ul>
+                            <li><strong>1. Iman kepada Allah SWT:</strong> Percaya bahwa Allah itu Satu dan Maha Pencipta.</li>
+                            <li><strong>2. Iman kepada Malaikat:</strong> Percaya pada makhluk gaib ciptaan Allah dari cahaya.</li>
+                            <li><strong>3. Iman kepada Kitab-Kitab:</strong> Percaya pada Al-Qur'an, Taurat, Zabur, dan Injil.</li>
+                            <li><strong>4. Iman kepada Rasul:</strong> Percaya pada utusan Allah yang membimbing manusia.</li>
+                            <li><strong>5. Iman kepada Hari Akhir:</strong> Percaya akan adanya hari kiamat dan pembalasan.</li>
+                            <li><strong>6. Iman kepada Qada & Qadar:</strong> Percaya pada takdir baik dan buruk dari Allah.</li>
+                           </ul>`,
+                    funfact: "Malaikat dibuat dari cahaya (Nur) dan tidak pernah berbuat dosa, lho!",
+                    infographicType: "tree",
+                    quiz: [
+                        { q: "1. Ada berapa jumlah Rukun Iman?", options: ["4", "5", "6", "7"], answer: 2 },
+                        { q: "2. Rukun Iman yang pertama adalah percaya kepada...", options: ["Malaikat", "Allah SWT", "Kitab", "Hari Akhir"], answer: 1 },
+                        { q: "3. Malaikat diciptakan oleh Allah dari...", options: ["Tanah", "Cahaya (Nur)", "Api", "Angin"], answer: 1 },
+                        { q: "4. Kitab suci terakhir yang diturunkan Allah adalah...", options: ["Al-Qur'an", "Taurat", "Zabur", "Injil"], answer: 0 },
+                        { q: "5. Percaya kepada Hari Kiamat termasuk rukun iman ke-...", options: ["3", "4", "5", "6"], answer: 2 },
+                        { q: "6. (B/S) Iman kepada Takdir dinamakan Qada dan Qadar.", options: ["Benar", "Salah"], answer: 0 },
+                        { q: "7. (B/S) Rukun Iman yang ke-2 adalah percaya kepada Kitab.", options: ["Benar", "Salah"], answer: 1 },
+                        { q: "8. (B/S) Nabi Muhammad SAW adalah Rasul terakhir.", options: ["Benar", "Salah"], answer: 0 },
+                        { q: "9. (B/S) Orang Islam tidak wajib percaya pada Hari Kiamat.", options: ["Benar", "Salah"], answer: 1 },
+                        { q: "10. (B/S) Malaikat diciptakan dari api yang membara.", options: ["Benar", "Salah"], answer: 1 }
+                    ],
+                    article: "Rukun Iman adalah pondasi akidah Islam. Mempelajari Rukun Iman sejak dini membentuk karakter anak yang takut berbuat dosa dan selalu bersyukur atas takdir Allah..."
+                },
+                {
+                    id: "sd-2",
+                    title: "Belajar Rukun Islam",
+                    icon: "🕋",
+                    desc: "Memahami 5 amalan utama seorang muslim.",
+                    video: "https://www.youtube.com/embed/S_T3-OToMno",
+                    intro: "Jika Rukun Iman adalah pondasi di dalam hati, maka Rukun Islam adalah perbuatan nyata yang kita lakukan!",
+                    text: `<p>Rukun Islam terdiri dari 5 pilar tindakan utama:</p>
+                           <ul>
+                            <li><strong>1. Mengucapkan Dua Kalimat Syahadat:</strong> Kesaksian tiada Tuhan selain Allah dan Muhammad utusan Allah.</li>
+                            <li><strong>2. Mendirikan Shalat:</strong> Beribadah 5 waktu sehari semalam.</li>
+                            <li><strong>3. Menunaikan Zakat:</strong> Berbagi rezeki kepada yang membutuhkan.</li>
+                            <li><strong>4. Berpuasa di Bulan Ramadan:</strong> Menahan lapar dan dahaga dari terbit fajar hingga maghrib.</li>
+                            <li><strong>5. Menunaikan Ibadah Haji:</strong> Bagi yang mampu secara fisik dan finansial.</li>
+                           </ul>`,
+                    funfact: "Shalat 5 waktu sehari semalam secara total berjumlah 17 rakaat!",
+                    infographicType: "pillars",
+                    quiz: [
+                        { q: "1. Rukun Islam terdiri dari berapa hal?", options: ["3", "5", "6", "10"], answer: 1 },
+                        { q: "2. Rukun Islam yang pertama adalah...", options: ["Shalat", "Zakat", "Syahadat", "Puasa"], answer: 2 },
+                        { q: "3. Ibadah puasa wajib dilakukan pada bulan...", options: ["Shawwal", "Ramadan", "Muharram", "Dzulhijjah"], answer: 1 },
+                        { q: "4. Mengeluarkan sebagian harta untuk fakir miskin disebut...", options: ["Infaq", "Sedekah", "Zakat", "Hadiah"], answer: 2 },
+                        { q: "5. Ibadah Haji dilakukan di kota...", options: ["Jakarta", "Kairo", "Mekkah", "Madinah"], answer: 2 },
+                        { q: "6. (B/S) Shalat wajib dikerjakan 5 kali dalam sehari.", options: ["Benar", "Salah"], answer: 0 },
+                        { q: "7. (B/S) Rukun Islam ke-3 adalah berpuasa.", options: ["Benar", "Salah"], answer: 1 },
+                        { q: "8. (B/S) Ibadah haji wajib bagi semua orang meskipun tidak mampu.", options: ["Benar", "Salah"], answer: 1 },
+                        { q: "9. (B/S) Syahadat artinya persaksian.", options: ["Benar", "Salah"], answer: 0 },
+                        { q: "10. (B/S) Zakat bertujuan membersihkan harta.", options: ["Benar", "Salah"], answer: 0 }
+                    ],
+                    article: "Pelaksanaan Rukun Islam secara disiplin melatih ketertiban, empati sosial melalui zakat, dan ketahanan fisik melalui ibadah puasa..."
+                },
+                {
+                    id: "sd-3",
+                    title: "Belajar Tata Cara Wudhu",
+                    icon: "💧",
+                    desc: "Langkah bersuci sebelum melaksanakan ibadah shalat.",
+                    video: "https://www.youtube.com/embed/4yZ37oD8Ias",
+                    intro: "Wudhu adalah cara kita menyucikan diri dari hadas kecil agar ibadah shalat kita diterima oleh Allah SWT.",
+                    text: `<p>Urutan wudhu yang benar dan tertib:</p>
+                           <ol>
+                            <li>Membaca Niat & Membasuh Telapak Tangan.</li>
+                            <li>Berkumur-kumur 3 kali.</li>
+                            <li>Membersihkan Hidung 3 kali.</li>
+                            <li>Membasuh Muka 3 kali.</li>
+                            <li>Membasuh Tangan sampai Siku 3 kali.</li>
+                            <li>Membasuh Kepala & Telinga, lalu Membasuh Kaki sampai Mata Kaki.</li>
+                           </ol>`,
+                    funfact: "Air wudhu yang kita gunakan tidak boleh berlebihan atau boros!",
+                    infographicType: "steps",
+                    quiz: [
+                        { q: "1. Wudhu digunakan untuk menyucikan diri dari...", options: ["Dosa besar", "Hadas kecil", "Hadas besar", "Kotoran baju"], answer: 1 },
+                        { q: "2. Anggota tubuh yang dibasuh pertama kali setelah niat adalah...", options: ["Muka", "Telapak tangan", "Kaki", "Telinga"], answer: 1 },
+                        { q: "3. Membasuh tangan saat wudhu harus sampai ke...", options: ["Pergelangan", "Siku", "Bahu", "Jari"], answer: 1 },
+                        { q: "4. Membasuh anggota wudhu disunnahkan sebanyak... kali.", options: ["1", "2", "3", "5"], answer: 2 },
+                        { q: "5. Kentut dapat menyebabkan wudhu menjadi...", options: ["Batal", "Sah", "Makruh", "Pahala"], answer: 0 },
+                        { q: "6. (B/S) Membasuh muka termasuk rukun wudhu.", options: ["Benar", "Salah"], answer: 0 },
+                        { q: "7. (B/S) Boleh menggunakan air yang terkena najis untuk berwudhu.", options: ["Benar", "Salah"], answer: 1 },
+                        { q: "8. (B/S) Tertib artinya mengerjakan wudhu secara berurutan.", options: ["Benar", "Salah"], answer: 0 },
+                        { q: "9. (B/S) Tidur nyenyak tidak membatalkan wudhu.", options: ["Benar", "Salah"], answer: 1 },
+                        { q: "10. (B/S) Menyapu sebagian kepala hukumnya wajib dalam wudhu.", options: ["Benar", "Salah"], answer: 0 }
+                    ],
+                    article: "Bersuci (Thaharah) merupakan syarat sah shalat. Kebersihan fisik dalam wudhu mencerminkan kebersihan jiwa seorang muslim..."
+                },
+                {
+                    id: "sd-4",
+                    title: "Belajar Doa Sehari-hari",
+                    icon: "🤲",
+                    desc: "Kumpulan doa singkat sebelum dan sesudah kegiatan.",
+                    video: "https://www.youtube.com/embed/5D345Y54vSg",
+                    intro: "Berdoa membuat setiap kegiatan kita bernilai pahala di sisi Allah SWT!",
+                    text: `<p>Beberapa doa harian penting:</p>
+                           <ul>
+                            <li><strong>Doa Sebelum Makan:</strong> Allahumma baarik lanaa fiimaa razaqtanaa wa qinaa 'adzaaban naar.</li>
+                            <li><strong>Doa Sebelum Tidur:</strong> Bismikallahumma ahyaa wa bismika amuut.</li>
+                            <li><strong>Doa Masuk Kamar Mandi:</strong> Allahumma inni a'udzubika minal khubutsi wal khaba-its.</li>
+                           </ul>`,
+                    funfact: "Membaca Bismillah sebelum makan dapat mencegah setan ikut memakan makanan kita!",
+                    infographicType: "cards",
+                    quiz: [
+                        { q: "1. Berdoa sebaiknya menggunakan tangan kanan dan mendahului dengan...", options: ["Tawa", "Basmalah", "Keluhan", "Nyanyian"], answer: 1 },
+                        { q: "2. Bismikallahumma ahyaa wa bismika amuut adalah doa...", options: ["Makan", "Sebelum Tidur", "Bangun Tidur", "Belajar"], answer: 1 },
+                        { q: "3. Masuk kamar mandi mendahulukan kaki...", options: ["Kanan", "Kiri", "Kedua-duanya", "Bebas"], answer: 1 },
+                        { q: "4. Mengucapkan Alhamdulillaah dilakukan saat...", options: ["Selesai makan", "Mulai makan", "Marah", "Tidur"], answer: 0 },
+                        { q: "5. Doa sebelum belajar memohon tambahan...", options: ["Harta", "Ilmu", "Makanan", "Mainan"], answer: 1 },
+                        { q: "6. (B/S) Berdoa menunjukkan kita membutuhkan bantuan Allah.", options: ["Benar", "Salah"], answer: 0 },
+                        { q: "7. (B/S) Masuk masjid mendahulukan kaki kiri.", options: ["Benar", "Salah"], answer: 1 },
+                        { q: "8. (B/S) Doa sebelum tidur dibaca agar dijaga dari gangguan setan.", options: ["Benar", "Salah"], answer: 0 },
+                        { q: "9. (B/S) Makan menggunakan tangan kiri disunnahkan dalam Islam.", options: ["Benar", "Salah"], answer: 1 },
+                        { q: "10. (B/S) Berdoa hanya boleh dilakukan di dalam masjid.", options: ["Benar", "Salah"], answer: 1 }
+                    ],
+                    article: "Kumpulan adab dan doa harian membentuk habit positif serta kesadaran spiritual (muraqabah) pada diri anak..."
+                }
+            ],
+            smp: [
+                {
+                    id: "smp-1",
+                    title: "Belajar Tentang Munafik",
+                    icon: "🎭",
+                    desc: "Memahami bahaya dan ciri-ciri sifat nifak/munafik.",
+                    video: "https://www.youtube.com/embed/91qX-1vH_-g",
+                    intro: "Secara bahasa, munafik berasal dari kata Nifaq (berpura-pura). Orang munafik menampilkan kebaikan di luar, tetapi menyembunyikan keburukan di dalam hati.",
+                    text: `<p>Dalam Hadits Riwayat Bukhari-Muslim, Rasulullah SAW menyebutkan 3 tanda utama orang munafik:</p>
+                           <ul>
+                            <li><strong>1. Apabila Berkata Ia Berdusta:</strong> Selalu berbohong dan tidak jujur.</li>
+                            <li><strong>2. Apabila Berjanji Ia Ingkar:</strong> Sering sengaja melanggar janji yang dibuat.</li>
+                            <li><strong>3. Apabila Dipercaya Ia Khianat:</strong> Tidak menjaga amanah yang diberikan padanya.</li>
+                           </ul>`,
+                    funfact: "Di akhirat kelak, posisi orang munafik berada di tingkatan neraka paling bawah (Sdfal As-Safilin)!",
+                    infographicType: "table",
+                    quiz: [
+                        { q: "1. Secara bahasa, kata munafik berasal dari perkataan...", options: ["Kufur", "Nifaq", "Syirik", "Fasiq"], answer: 1 },
+                        { q: "2. Ciri utama orang munafik apabila berjanji adalah...", options: ["Mengingkari", "Ditepati", "Diberitahukan", "Dilupakan"], answer: 0 },
+                        { q: "3. Balasan bagi orang munafik di akhirat adalah surga...", options: ["Firdaus", "Neraka paling bawah", "Neraka paling atas", "Barzakh"], answer: 1 },
+                        { q: "4. Menyembunyikan kekafiran di dalam hati tetapi mengaku beriman dinamakan...", options: ["Nifaq 'Amali", "Nifaq I'tiqadi", "Riya'", "Hasad"], answer: 1 },
+                        { q: "5. Sikap lawan dari khianat adalah...", options: ["Amanah", "Jujur", "Sabar", "Istiqamah"], answer: 0 },
+                        { q: "6. (B/S) Orang munafik sangat disukai oleh Allah SWT.", options: ["Benar", "Salah"], answer: 1 },
+                        { q: "7. (B/S) Sering berbohong adalah salah satu tanda sifat nifaq.", options: ["Benar", "Salah"], answer: 0 },
+                        { q: "8. (B/S) Menjaga amanah membuat seseorang terhindar dari sifat munafik.", options: ["Benar", "Salah"], answer: 0 },
+                        { q: "9. (B/S) Nifaq hanya berdampak pada diri sendiri tanpa merugikan orang lain.", options: ["Benar", "Salah"], answer: 1 },
+                        { q: "10. (B/S) Menepati janji adalah ciri mukmin yang sejati.", options: ["Benar", "Salah"], answer: 0 }
+                    ],
+                    article: "Bahaya sifat munafik sangat merusak tatanan sosial. Sikap jujur (Shiddiq) dan terpercaya (Amanah) adalah benteng utama dari bahaya nifaq..."
+                },
+                {
+                    id: "smp-2",
+                    title: "Belajar Perilaku Tercela",
+                    icon: "🚫",
+                    desc: "Menghindari Ghibah, Namimah, dan Dengki.",
+                    video: "https://www.youtube.com/embed/a7R8D-yP3_E",
+                    intro: "Penyakit hati dapat merusak amal kebaikan yang telah kita kumpulkan. Memahami perilaku tercela membantu kita menjauhinya.",
+                    text: `<p>Beberapa perilaku tercela (Akhlak Madzmumah) yang dilarang keras:</p>
+                           <ul>
+                            <li><strong>Ghibah:</strong> Membicarakan keburukan orang lain yang tidak disukainya meskipun hal itu benar.</li>
+                            <li><strong>Namimah:</strong> Adu domba untuk memecah belah persaudaraan.</li>
+                            <li><strong>Hasad (Dengki):</strong> Tidak senang melihat orang lain mendapat nikmat.</li>
+                           </ul>`,
+                    funfact: "Dalam Al-Qur'an (QS. Al-Hujurat: 12), menggunjing (ghibah) diumpamakan seperti memakan daging saudara sendiri yang sudah mati!",
+                    infographicType: "cards",
+                    quiz: [
+                        { q: "1. Membicarakan keburukan orang lain disebut...", options: ["Ghibah", "Fitnah", "Riya'", "Takabbur"], answer: 0 },
+                        { q: "2. Menghasut dan mengadu domba dua pihak dinamakan...", options: ["Namimah", "Ghibah", "Su'udzon", "Kufur"], answer: 0 },
+                        { q: "3. Hukum asal perbuatan Ghibah dalam Islam adalah...", options: ["Harus", "Mubah", "Haram", "Makruh"], answer: 2 },
+                        { q: "4. Perumpamaan orang ghibah dalam Surah Al-Hujurat ayat 12 adalah memakan...", options: ["Bangkai saudaranya", "Buah terlarang", "Daging babi", "Harta anak yatim"], answer: 0 },
+                        { q: "5. Sikap tidak senang melihat orang lain mendapat keberhasilan dinamakan...", options: ["Hasad", "Ujub", "Riya'", "Sombong"], answer: 0 },
+                        { q: "6. (B/S) Ghibah diperbolehkan jika dilakukan di media sosial.", options: ["Benar", "Salah"], answer: 1 },
+                        { q: "7. (B/S) Namimah bertujuan mempererat tali silaturahmi.", options: ["Benar", "Salah"], answer: 1 },
+                        { q: "8. (B/S) Mendoakan kebaikan bagi orang lain bisa mengobati sifat dengki.", options: ["Benar", "Salah"], answer: 0 },
+                        { q: "9. (B/S) Fitnah lebih kejam dari pembunuhan.", options: ["Benar", "Salah"], answer: 0 },
+                        { q: "10. (B/S) Menjaga lidah adalah cara menghindari akhlak tercela.", options: ["Benar", "Salah"], answer: 0 }
+                    ],
+                    article: "Menjaga lisan dan kebersihan hati adalah kunci keharmonisan masyarakat. Hindari membicarakan hal-hal tak berguna..."
+                },
+                {
+                    id: "smp-3",
+                    title: "Sejarah Nabi Muhammad SAW",
+                    icon: "🏛️",
+                    desc: "Perjuangan dakwah Periode Mekkah dan Madinah.",
+                    video: "https://www.youtube.com/embed/kK3f_a5G2C0",
+                    intro: "Nabi Muhammad SAW dilahirkan pada tahun Gajah di kota Mekkah. Perjalanan dakwah beliau terbagi menjadi dua fase penting.",
+                    text: `<p>Dua fase utama Dakwah Rasulullah SAW:</p>
+                           <ul>
+                            <li><strong>Periode Mekkah (13 Tahun):</strong> Berfokus pada pemantapan Akidah, Tauhid, dan Akhlak. Menghadapi boikot dari kaum Quraisy.</li>
+                            <li><strong>Periode Madinah (10 Tahun):</strong> Berfokus pada pembentukan tatanan masyarakat sosial, hukum Islam, dan persaudaraan antara Anshar dan Muhajirin.</li>
+                           </ul>`,
+                    funfact: "Peristiwa Hijrah Nabi dari Mekkah ke Madinah menjadi acuan permulaan Kalender Hijriah!",
+                    infographicType: "steps",
+                    quiz: [
+                        { q: "1. Nabi Muhammad SAW lahir pada tanggal 12 Rabiul Awal tahun...", options: ["Gajah", "Kuda", "Unta", "Hijriah"], answer: 0 },
+                        { q: "2. Dakwah periode Mekkah berfokus pada penanaman...", options: ["Hukum", "Tauhid / Akidah", "Politik", "Perdagangan"], answer: 1 },
+                        { q: "3. Sebutan bagi penduduk Madinah yang menyambut kaum muslimin adalah...", options: ["Muhajirin", "Anshar", "Quraisy", "Kafir"], answer: 1 },
+                        { q: "4. Kota tujuan hijrah Nabi Muhammad SAW adalah...", options: ["Yatsrib (Madinah)", "Mesir", "Yordania", "Thaif"], answer: 0 },
+                        { q: "5. Wahyu pertama yang diterima Nabi Muhammad SAW adalah Surah...", options: ["Al-Fatihah", "Al-'Alaq 1-5", "Al-Ikhlas", "Yasin"], answer: 1 },
+                        { q: "6. (B/S) Nabi Muhammad diangkat menjadi Rasul pada usia 40 tahun.", options: ["Benar", "Salah"], answer: 0 },
+                        { q: "7. (B/S) Periode Madinah berlangsung selama 13 tahun.", options: ["Benar", "Salah"], answer: 1 },
+                        { q: "8. (B/S) Kaum Muhajirin adalah pendatang dari Mekkah yang berhijrah.", options: ["Benar", "Salah"], answer: 0 },
+                        { q: "9. (B/S) Khadijah RA adalah istri pertama Nabi Muhammad SAW.", options: ["Benar", "Salah"], answer: 0 },
+                        { q: "10. (B/S) Peristiwa Isra Mi'raj terjadi pada periode Madinah.", options: ["Benar", "Salah"], answer: 1 }
+                    ],
+                    article: "Meneladani kepemimpinan dan kesabaran Rasulullah SAW dalam menghadapi cobaan dakwah memberikan inspirasi morales bagi pemuda..."
+                },
+                {
+                    id: "smp-4",
+                    title: "Makna Al-Qur'an",
+                    icon: "📖",
+                    desc: "Al-Qur'an sebagai pedoman utama hidup manusia.",
+                    video: "https://www.youtube.com/embed/P4uEw0zE19M",
+                    intro: "Al-Qur'an adalah kalam Allah yang diturunkan kepada Nabi Muhammad SAW melalui Malaikat Jibril sebagai petunjuk bagi seluruh umat manusia.",
+                    text: `<p>Fungsi-fungsi Al-Qur'an bagi kehidupan:</p>
+                           <ul>
+                            <li><strong>Al-Huda:</strong> Petunjuk jalan yang lurus.</li>
+                            <li><strong>Al-Furqan:</strong> Pembeda antara yang hak (benar) dan yang bathil (salah).</li>
+                            <li><strong>Asy-Syifa:</strong> Obat pembersih bagi penyakit hati dan jiwa.</li>
+                           </ul>`,
+                    funfact: "Al-Qur'an terdiri dari 30 Juz, 114 Surah, dan lebih dari 6.000 ayat!",
+                    infographicType: "pillars",
+                    quiz: [
+                        { q: "1. Malaikat yang bertugas menyampaikan wahyu Al-Qur'an adalah...", options: ["Mikail", "Jibril", "Israfil", "Izrail"], answer: 1 },
+                        { q: "2. Al-Furqan artinya Al-Qur'an berfungsi sebagai...", options: ["Pembeda", "Obat", "Petunjuk", "Cahaya"], answer: 0 },
+                        { q: "3. Jumlah Surah di dalam Al-Qur'an adalah...", options: ["110", "112", "114", "120"], answer: 2 },
+                        { q: "4. Surah terpanjang dalam Al-Qur'an adalah...", options: ["Al-Baqarah", "Yasin", "Al-Kahfi", "Ali Imran"], answer: 0 },
+                        { q: "5. Al-Qur'an diturunkan secara bertahap selama kurang lebih...", options: ["22 tahun 2 bulan 22 hari", "10 tahun", "30 tahun", "100 tahun"], answer: 0 },
+                        { q: "6. (B/S) Al-Qur'an diturunkan dalam bahasa Arab.", options: ["Benar", "Salah"], answer: 0 },
+                        { q: "7. (B/S) Nuzulul Qur'an diperingati setiap tanggal 17 Ramadan.", options: ["Benar", "Salah"], answer: 0 },
+                        { q: "8. (B/S) Membaca Al-Qur'an tidak mendapatkan pahala jika tidak tahu artinya.", options: ["Benar", "Salah"], answer: 1 },
+                        { q: "9. (B/S) Surah Al-Fatihah disebut juga Ummul Qur'an (Induk Al-Qur'an).", options: ["Benar", "Salah"], answer: 0 },
+                        { q: "10. (B/S) Al-Qur'an hanya berlaku untuk masyarakat Arab zaman dahulu.", options: ["Benar", "Salah"], answer: 1 }
+                    ],
+                    article: "Al-Qur'an mengandungi sains, hukum, sejarah, dan panduan moral yang relevan melintasi zaman..."
+                }
+            ]
+        };
+
+        let currentQuizData = [];
+        let currentTopicRef = null;
+
+        /* ==========================================
+           2. SISTEM NAVIGASI (SPA LOGIC)
+           ========================================== */
+        function navigateTo(pageId) {
+            // Sembunyikan semua halaman
+            document.querySelectorAll('.page-section').forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // Nonaktifkan link nav
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+
+            // Tampilkan halaman yang dipilih
+            const targetPage = document.getElementById(`page-${pageId}`);
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+
+            // Highlight nav link
+            const navLink = document.getElementById(`nav-${pageId}`);
+            if (navLink) {
+                navLink.classList.add('active');
+            }
+
+            // Render daftar jika masuk ke SD/SMP
+            if (pageId === 'sd') renderTopicGrid('sd');
+            if (pageId === 'smp') renderTopicGrid('smp');
+
+            window.scrollTo(0,0);
+        }
+
+        function goBack() {
+            navigateTo('sd'); // Default fallback
+        }
+
+        /* ==========================================
+           3. RENDER CARDS TOPIK
+           ========================================== */
+        function renderTopicGrid(level) {
+            const container = document.getElementById(`${level}-topic-grid`);
+            container.innerHTML = '';
+
+            topicsData[level].forEach(topic => {
+                const card = document.createElement('div');
+                card.className = 'card-topic';
+                card.onclick = () => loadTopicDetail(topic, level);
+                card.innerHTML = `
+                    <div>
+                        <div class="card-icon">${topic.icon}</div>
+                        <h3>${topic.title}</h3>
+                        <p>${topic.desc}</p>
+                    </div>
+                    <span class="btn-read">Mulai Belajar ➔</span>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        /* ==========================================
+           4. RENDER HALAMAN DETAIL & INFOGRAFIS
+           ========================================== */
+        function loadTopicDetail(topic, level) {
+            currentTopicRef = topic;
+            // Set navigasi balik
+            document.querySelector('.btn-back').onclick = () => navigateTo(level);
+
+            document.getElementById('detail-title').innerText = `${topic.icon} ${topic.title}`;
+            document.getElementById('detail-intro').innerText = topic.intro;
+            document.getElementById('detail-video').src = topic.video;
+            document.getElementById('detail-text').innerHTML = topic.text;
+            document.getElementById('detail-funfact').innerText = topic.funfact;
+
+            // Render Infografis CSS sesuai tipe
+            renderInfographic(topic.infographicType);
+
+            // Render Kuis
+            renderQuiz(topic.quiz);
+
+            // Tampilkan halaman detail
+            document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active'));
+            document.getElementById('page-detail').classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        function renderInfographic(type) {
+            const container = document.getElementById('detail-infographic');
+            container.innerHTML = '';
+
+            if (type === 'tree') {
+                container.innerHTML = `
+                    <div class="tree-grid">
+                        <div class="tree-node">1. Allah SWT</div>
+                        <div class="tree-node">2. Malaikat</div>
+                        <div class="tree-node">3. Kitab-Kitab</div>
+                        <div class="tree-node">4. Rasul Allah</div>
+                        <div class="tree-node">5. Hari Kiamat</div>
+                        <div class="tree-node">6. Qada & Qadar</div>
+                    </div>
+                `;
+            } else if (type === 'pillars') {
+                container.innerHTML = `
+                    <div class="pillars-grid">
+                        <div class="pillar-item"><i class="fa-solid fa-key"></i> Syahadat</div>
+                        <div class="pillar-item"><i class="fa-solid fa-hands-praying"></i> Shalat</div>
+                        <div class="pillar-item"><i class="fa-solid fa-hand-holding-dollar"></i> Zakat</div>
+                        <div class="pillar-item"><i class="fa-solid fa-moon"></i> Puasa</div>
+                        <div class="pillar-item"><i class="fa-solid fa-kaaba"></i> Haji</div>
+                    </div>
+                `;
+            } else if (type === 'steps') {
+                container.innerHTML = `
+                    <div class="steps-flex">
+                        <div class="step-box"><div class="step-number">1</div><p>Niat & Basuh Tangan</p></div>
+                        <div class="step-box"><div class="step-number">2</div><p>Kumur & Hidung</p></div>
+                        <div class="step-box"><div class="step-number">3</div><p>Basuh Muka</p></div>
+                        <div class="step-box"><div class="step-number">4</div><p>Tangan s/d Siku</p></div>
+                        <div class="step-box"><div class="step-number">5</div><p>Kepala & Telinga</p></div>
+                        <div class="step-box"><div class="step-number">6</div><p>Basuh Kaki</p></div>
+                    </div>
+                `;
+            } else if (type === 'table') {
+                container.innerHTML = `
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Sifat Mukmin Sejati</th>
+                                <th>Sifat Orang Munafik</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Jujur dalam Perkataan</td><td>Suka Berdusta / Bohong</td></tr>
+                            <tr><td>Menepati Janji</td><td>Suka Mengingkari Janji</td></tr>
+                            <tr><td>Menjaga Amanah</td><td>Khianat Jika Dipercaya</td></tr>
+                        </tbody>
+                    </table>
+                `;
+            } else {
+                container.innerHTML = `<p>✨ Tetap Semangat Mempelajari Materi Ini! ✨</p>`;
+            }
+        }
+
+        /* ==========================================
+           5. SISTEM KUIS INTERAKTIF & SKORING
+           ========================================== */
+        function renderQuiz(quizArray) {
+            currentQuizData = quizArray;
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+
+            quizArray.forEach((item, qIndex) => {
+                const quizBox = document.createElement('div');
+                quizBox.className = 'quiz-item';
+
+                let optionsHTML = '';
+                item.options.forEach((opt, optIndex) => {
+                    optionsHTML += `
+                        <button class="option-btn" onclick="selectOption(${qIndex}, ${optIndex}, this)">
+                            ${opt}
+                        </button>
+                    `;
+                });
+
+                quizBox.innerHTML = `
+                    <div class="quiz-question">${item.q}</div>
+                    <div class="quiz-options" id="options-q${qIndex}">
+                        ${optionsHTML}
+                    </div>
+                    <div class="quiz-feedback" id="feedback-q${qIndex}"></div>
+                `;
+                container.appendChild(quizBox);
+            });
+        }
+
+        function selectOption(questionIndex, selectedOptionIndex, btnElement) {
+            const optionsContainer = document.getElementById(`options-q${questionIndex}`);
+            const buttons = optionsContainer.querySelectorAll('.option-btn');
+            
+            // Unselect all
+            buttons.forEach(btn => btn.classList.remove('selected'));
+            // Select current
+            btnElement.classList.add('selected');
+
+            // Simpan jawaban pengguna di objek data
+            currentQuizData[questionIndex].userAnswer = selectedOptionIndex;
+        }
+
+        function calculateScore() {
+            let score = 0;
+            let answeredCount = 0;
+
+            currentQuizData.forEach((item, index) => {
+                const optionsContainer = document.getElementById(`options-q${index}`);
+                const buttons = optionsContainer.querySelectorAll('.option-btn');
+                const feedback = document.getElementById(`feedback-q${index}`);
+
+                if (item.userAnswer !== undefined) {
+                    answeredCount++;
+                    // Evaluasi Jawaban
+                    if (item.userAnswer === item.answer) {
+                        score++;
+                        buttons[item.userAnswer].classList.add('correct');
+                        feedback.innerHTML = `<span style="color: #28A745;">✅ Benar!</span>`;
+                    } else {
+                        buttons[item.userAnswer].classList.add('wrong');
+                        buttons[item.answer].classList.add('correct'); // Tunjukkan kunci
+                        feedback.innerHTML = `<span style="color: #DC3545;">❌ Salah! Jawaban tepat adalah opsi ke-${item.answer + 1}</span>`;
+                    }
+                    feedback.style.display = 'block';
+                }
+            });
+
+            if (answeredCount < currentQuizData.length) {
+                alert("Harap jawab semua pertanyaan kuis terlebih dahulu ya!");
+                return;
+            }
+
+            // Tampilkan Modal Hasil
+            const modal = document.getElementById('modal-score');
+            const icon = document.getElementById('score-icon');
+            const scoreText = document.getElementById('score-text');
+            const message = document.getElementById('score-message');
+
+            scoreText.innerText = `Nilai Kamu: ${score} / ${currentQuizData.length}`;
+
+            if (score >= 7) {
+                icon.innerText = "🏆";
+                message.innerText = "Luar biasa! Kamu sangat memahami materi ini. Tingkatkan terus belajarmu ya!";
+            } else {
+                icon.innerText = "📖";
+                message.innerText = "Jangan berkecil hati! Yuk baca lagi materinya dan tonton videonya, lalu coba kuis lagi!";
+            }
+
+            modal.classList.add('active');
+        }
+
+        function closeScoreModal() {
+            document.getElementById('modal-score').classList.remove('active');
+        }
+
+        /* ==========================================
+           6. MODAL ARTIKEL REFERENSI
+           ========================================== */
+        function showArticleModal() {
+            if (!currentTopicRef) return;
+            document.getElementById('article-title').innerText = `Artikel: ${currentTopicRef.title}`;
+            document.getElementById('article-body').innerHTML = `
+                <p><strong>Rujukan Pembelajaran PAI SD/SMP:</strong></p>
+                <br>
+                <p>${currentTopicRef.article}</p>
+                <br>
+                <p><em>Materi ini telah disesuaikan dengan Kurikulum Merdeka / K13 untuk Pendidikan Agama Islam tingkat dasar dan menengah.</em></p>
+            `;
+            document.getElementById('modal-article').classList.add('active');
+        }
+
+        function closeArticleModal() {
+            document.getElementById('modal-article').classList.remove('active');
+        }
+
+        // Inisialisasi awal saat pertama dibuka
+        window.onload = function() {
+            renderTopicGrid('sd');
+            renderTopicGrid('smp');
+        };
+    </script>
+</body>
+</html>
